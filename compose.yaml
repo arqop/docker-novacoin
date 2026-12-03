@@ -4,7 +4,7 @@ services:
     networks:
       novacoin_rpc_backend:
         ipv4_address: 10.240.31.2
-    image: ghcr.io/arqop/novacoin:0.5.10
+    image: ghcr.io/arqop/novacoin:0.5.10-arqop1
     platform: linux/amd64
     restart: unless-stopped
     stop_grace_period: 2m
