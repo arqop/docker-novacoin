@@ -1,6 +1,9 @@
 name: novacoin
 services:
   novacoin:
+    networks:
+      novacoin_rpc_backend:
+        ipv4_address: 10.240.31.2
     image: ghcr.io/arqop/novacoin:0.5.10
     platform: linux/amd64
     restart: unless-stopped
@@ -18,8 +21,16 @@ services:
     volumes:
       - ./data:/home/novacoin/.novacoin
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS --user \"$${COIND_RPC_USER}:$${COIND_RPC_PASSWORD}\" --data-binary '{\"jsonrpc\":\"1.0\",\"id\":\"health\",\"method\":\"getinfo\",\"params\":[]}' -H 'content-type: text/plain;' http://127.0.0.1:$${COIND_RPC_PORT}/ >/dev/null"]
+      test: ["CMD","novacoind","-datadir=/home/novacoin/.novacoin","-conf=/home/novacoin/.novacoin/novacoin.conf","-rpcconnect=10.240.31.2","getblockcount"]
       interval: 30s
       timeout: 10s
       retries: 20
       start_period: 2m
+
+networks:
+  novacoin_rpc_backend:
+    driver: bridge
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: "10.240.31.0/24"

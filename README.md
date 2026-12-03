@@ -1,5 +1,7 @@
 # Novacoin container
 
+[![Image build](https://github.com/arqop/docker-novacoin/actions/workflows/publish.yml/badge.svg)](https://github.com/arqop/docker-novacoin/actions/workflows/publish.yml)
+
 This image builds Novacoin Core from the `arqop/novacoin` source fork and packages the daemon with its runtime libraries. The initial image uses source commit `71872641331f6aae` (reported by the live daemon as `nvc-v0.5.10.build-g32a928e`) and liboqs 0.16.0.
 
 - Upstream: https://github.com/novacoin-project/novacoin
